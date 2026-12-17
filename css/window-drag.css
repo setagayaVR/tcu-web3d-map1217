@@ -1,0 +1,26 @@
+/* ウィンドウのタイトルバーだけをドラッグ可能にする */
+.viewer-window.is-dragged {
+  position: fixed !important;
+  display: flex;
+  margin: 0;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  justify-self: auto !important;
+  align-self: auto !important;
+  max-width: none !important;
+  max-height: calc(100dvh - 90px);
+  box-sizing: border-box;
+}
+.viewer-window-bar,
+.flood-scenario-header,
+.layer-panel-header {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.viewer-window-bar:active,
+.flood-scenario-header:active,
+.layer-panel-header:active { cursor: grabbing; }
+.viewer-window-close, .flood-scenario-close, #layer-panel-close { cursor: pointer; }
+.viewer-windows.window-dragging,
+.viewer-windows:has(.viewer-window.is-dragged) { z-index: 34; }

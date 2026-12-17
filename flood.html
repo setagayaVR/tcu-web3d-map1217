@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet"
+ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    font-family: sans-serif;
+  }
+
+  #flood-map {
+    width: 100%;
+    height: 100%;
+  }
+
+  .map-note {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    right: 45px;
+    z-index: 1000;
+    background: rgba(255,255,255,0.95);
+    padding: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+    pointer-events: none;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="flood-map"></div>
+
+<div class="map-note">
+  洪水浸水想定区域（想定最大規模）<br>
+  着色のない場所も安全とは限りません。<br>
+  内水氾濫などは別途確認が必要です。
+</div>
+
+<script
+ src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+<script>
+  // 世田谷キャンパス周辺
+  const map = L.map("flood-map").setView(
+    [35.5982, 139.6512], 17
+  );
+
+  // 背景地図
+  L.tileLayer(
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors"
+    }
+  ).addTo(map);
+
+  // 国土地理院公開の洪水浸水想定区域
+  L.tileLayer(
+    "https://disaportaldata.gsi.go.jp/raster/" +
+    "01_flood_l2_shinsuishin_data/{z}/{x}/{y}.png",
+    {
+      opacity: 0.7,
+      maxNativeZoom: 17,
+      maxZoom: 19,
+      attribution:
+        "洪水浸水想定区域：国土交通省・国土地理院等"
+    }
+  ).addTo(map);
+
+  L.circleMarker(
+    [35.5982, 139.6512],
+    {
+      radius: 6,
+      color: "#1765ad",
+      fillOpacity: 0.8
+    }
+  ).addTo(map).bindPopup(
+    "東京都市大学 世田谷キャンパス周辺"
+  );
+</script>
+
+</body>
+</html>

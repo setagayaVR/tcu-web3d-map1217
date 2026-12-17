@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>BIM 管理者認証</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 24px;
+    font-family: sans-serif;
+    color: #173c5f;
+    background: white;
+  }
+
+  .login-box {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+  }
+
+  p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #5c7083;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    margin: 14px 0;
+    border: 1px solid #ccd9e6;
+    border-radius: 0;
+    font-size: 14px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 0;
+    background: #00765e;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #005c4a;
+  }
+
+  #message {
+    margin-top: 12px;
+    font-size: 12px;
+  }
+
+  #viewer-link {
+    display: none;
+    margin-top: 12px;
+    color: #00765e;
+    font-size: 13px;
+  }
+
+  .note {
+    margin-top: 18px;
+    font-size: 11px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+  <h2>管理者認証</h2>
+  <p>BIM情報の閲覧には認証が必要です。</p>
+
+  <form id="login-form">
+    <input
+      id="password"
+      type="password"
+      placeholder="パスワード"
+      autocomplete="off"
+      required>
+
+    <button type="submit">
+      認証してBIMを開く
+    </button>
+  </form>
+
+  <p id="message" role="status"></p>
+
+  <a id="viewer-link"
+     target="_blank"
+     rel="noopener noreferrer">
+    BIMビューアを開く
+  </a>
+
+  <p class="note">
+    ※認証画面の試作です。
+    実際のアクセス制御は未実装です。
+  </p>
+</div>
+
+<script>
+  // 試作用パスワード
+  // 本物の管理者パスワードは設定しない
+  const DEMO_PASSWORD = "DEMO2026";
+
+  // ここに既存のAutodesk Viewer共有URLを設定
+  // 公開して問題のない試験用URLだけを使用する
+  const BIM_URL = "https://viewer.autodesk.com/id/dXJuOmFkc2sub2JqZWN0czpvcy5vYmplY3Q6YTM2MHZpZXdlci1wcm90ZWN0ZWQvdDE3OTI2ODY0MjJfODRiNjRhMmUtZjA2OS00NThlLTk3MDctMzE4OGE1YWYyNmQwLnJ2dA?sheetId=NWM0NzBiNjUtMDQzOC1mMTM1LTY3M2EtZGI5NTdjYWM2NGI4";
+
+  document.getElementById("login-form")
+    .addEventListener("submit", event => {
+
+      event.preventDefault();
+
+      const password =
+        document.getElementById("password").value;
+
+      const message =
+        document.getElementById("message");
+
+      const link =
+        document.getElementById("viewer-link");
+
+      link.style.display = "none";
+
+      if (password !== DEMO_PASSWORD) {
+        message.textContent =
+          "パスワードが違います。";
+        message.style.color = "#cf3344";
+        return;
+      }
+
+      if (!BIM_URL.startsWith(
+        "https://viewer.autodesk.com/"
+      )) {
+        message.textContent =
+          "BIMのURLが設定されていません。";
+        return;
+      }
+
+      message.textContent =
+        "デモ認証に成功しました。";
+      message.style.color = "#00765e";
+
+      // 別タブでビューアを開く
+      link.href = BIM_URL;
+      link.style.display = "block";
+      window.open(
+        BIM_URL,
+        "_blank",
+        "noopener,noreferrer"
+      );
+    });
+</script>
+
+</body>
+</html>

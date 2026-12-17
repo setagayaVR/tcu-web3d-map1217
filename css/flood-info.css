@@ -1,0 +1,104 @@
+/* 東京都市大学 3D MAP：想定最大規模降雨と号館別の浸水深 */
+.flood-scenario-panel {
+  position: fixed;
+  z-index: 29;
+  top: 88px;
+  right: 20px;
+  left: auto;
+  width: min(294px, calc(100vw - 40px));
+  max-height: calc(100dvh - 110px);
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #1765ad;
+  color: #173c5f;
+  box-shadow: 0 6px 20px #0002;
+  font-size: 13px;
+}
+.flood-scenario-panel[hidden] { display: none !important; }
+.flood-scenario-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #1765ad;
+  color: #fff;
+}
+.flood-scenario-close { border:0; background:transparent; color:#fff; font-size:22px; cursor:pointer; }
+.flood-scenario-body { padding: 12px; }
+.flood-scenario-subtitle { font-size:11px; color:#5d6f80; line-height:1.5; margin-bottom:10px; }
+.flood-scenario-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.flood-scenario-metric { background:#f1f5f8; padding:10px; }
+.flood-scenario-metric span { display:block; font-size:10px; color:#607385; }
+.flood-scenario-metric strong { display:block; font-size:20px; margin-top:3px; color:#145c9e; }
+.flood-scenario-toggle { display:block; width:100%; margin-top:12px; padding:9px; font:inherit; cursor:pointer; border:1px solid #1765ad; background:#fff; color:#1765ad; text-align:left; }
+.flood-scenario-toggle[aria-pressed="true"] { background:#1765ad; color:#fff; }
+.flood-scenario-hint { margin:12px 0 8px; line-height:1.6; }
+.flood-scenario-note { color:#657b8c; font-size:11px; line-height:1.6; margin:0 0 9px; }
+.flood-scenario-source { font-size:11px; color:#1765ad; }
+.flood-scenario-status { font-size:11px; color:#a54220; margin:6px 0 0; }
+/* シナリオ説明を開いたら既存の小窓が重なりにくい位置から始まる */
+
+.viewer-windows.flood-detail-layout {
+  left: 332px;
+  grid-template-columns: repeat(2, minmax(0, 420px));
+  justify-content: space-between;
+  align-content: start;
+  gap: 16px;
+  overflow-y: auto;
+}
+/* 号館別の浸水情報を表示中は、左側の窓を左端に寄せる */
+@media (min-width: 761px) {
+  .viewer-windows.flood-detail-layout:has(.flood-building-window) {
+    left: 20px;
+  }
+}
+
+.viewer-window.flood-building-window {
+  width: min(380px, calc(100vw - 32px));
+  max-width: 380px;
+
+  height: fit-content;
+  min-height: 0;
+  max-height: calc(100dvh - 130px);
+
+  justify-self: start;
+}
+
+.flood-building-content { padding:14px 16px; overflow-y:auto; color:#173c5f; font-size:12px; }
+.flood-building-conditional { font-size:11px; margin:0 0 12px; color:#596e7e; }
+.flood-building-label { margin:0 0 4px; font-weight:600; }
+.flood-building-measure { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.flood-building-measure strong { font-size:29px; color:#1765ad; }
+.flood-building-measure span { font-size:13px; color:#1765ad; }
+.flood-building-distance { margin:6px 0; color:#5c6d7c; }
+.flood-building-note { margin:5px 0; line-height:1.6; color:#667989; font-size:11px; }
+.flood-building-link { display:inline-block; margin-top:8px; font-size:11px; color:#1765ad; }
+@media (max-width: 1100px) {
+  .viewer-windows.flood-detail-layout { grid-template-columns:minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .flood-scenario-panel {
+  top: 80px;
+  left: 12px;
+  right: 12px;
+  width: calc(100vw - 24px);
+  max-height: 235px;
+}
+  .viewer-windows.flood-detail-layout { top:330px; left:12px; right:12px; bottom:12px; grid-template-columns:minmax(0, 1fr); grid-template-rows:none; overflow-y:auto; }
+  .viewer-windows.flood-detail-layout .viewer-window { width:100%; max-width:none; }
+}
+
+
+/* 浸水情報表示中は時間割の窓も列幅に合わせる */
+.viewer-windows.flood-detail-layout
+.viewer-window.timetable-window:not(.is-dragged) {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 761px) and (max-width: 1280px) {
+  .viewer-windows.flood-detail-layout {
+    grid-template-columns: minmax(0, 420px);
+  }
+}
